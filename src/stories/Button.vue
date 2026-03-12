@@ -1,5 +1,12 @@
 <template>
-  <button type="button" :class="classes" @click="onClick" :style="style">{{ label }}</button>
+  <button
+    type="button"
+    :class="classes"
+    :disabled="disabled"
+    @click="onClick"
+  >
+    {{ label }}
+  </button>
 </template>
 
 <script lang="ts" setup>
@@ -10,23 +17,27 @@ import './button.css';
 const props = withDefaults(
   defineProps<{
     /**
-     * The label of the button
+     * Button label text
      */
     label: string;
     /**
-     * primary or secondary button
+     * Primary (filled) or Secondary (outlined) button
      */
     primary?: boolean;
     /**
-     * size of the button
+     * Size of the button
      */
-    size?: 'small' | 'medium' | 'large';
+    size?: 'medium' | 'large';
     /**
-     * background color of the button
+     * Disables the button
      */
-    backgroundColor?: string;
+    disabled?: boolean;
   }>(),
-  { primary: false }
+  {
+    primary: false,
+    size: 'large',
+    disabled: false,
+  }
 );
 
 const emit = defineEmits<{
@@ -34,14 +45,10 @@ const emit = defineEmits<{
 }>();
 
 const classes = computed(() => ({
-  'storybook-button': true,
-  'storybook-button--primary': props.primary,
-  'storybook-button--secondary': !props.primary,
-  [`storybook-button--${props.size || 'medium'}`]: true,
-}));
-
-const style = computed(() => ({
-  backgroundColor: props.backgroundColor,
+  btn: true,
+  'btn--primary': props.primary,
+  'btn--secondary': !props.primary,
+  [`btn--${props.size}`]: true,
 }));
 
 const onClick = () => {

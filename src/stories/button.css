@@ -1,30 +1,128 @@
-.storybook-button {
-  display: inline-block;
+:root {
+  --button-border-radius: 1000px;
+  --button-border-width: 1px;
+  --button-border-width-strong: 2px;
+  --button-font-size: 16px;
+  --button-font-weight: 500;
+  --button-padding-h: 24px;
+  --button-padding-v-m: 8px;
+  --button-padding-v-l: 12px;
+
+  /* Primary states */
+  --button-primary-bg: #0045CC;
+  --button-primary-text: #FFF;
+  --button-primary-bg-hover: #002670;
+  --button-primary-text-hover: #FFF;
+  --button-primary-bg-active: #001133;
+  --button-primary-text-active: #FFF;
+  --button-primary-bg-disabled: #ECF0F4;
+  --button-primary-text-disabled: #C3CCDC;
+
+  /* Secondary states */
+  --button-secondary-border: #0045CC;
+  --button-secondary-bg: transparent;
+  --button-secondary-text: #0045CC;
+  --button-secondary-border-hover: #002670;
+  --button-secondary-bg-hover: #EDF4FF;
+  --button-secondary-text-hover: #002670;
+  --button-secondary-border-active: #001133;
+  --button-secondary-bg-active: #CBE4FF;
+  --button-secondary-text-active: #001133;
+  --button-secondary-border-disabled: #C3CCDC;
+  --button-secondary-bg-disabled: transparent;
+  --button-secondary-text-disabled: #C3CCDC;
+
+  /* Focus ring */
+  --button-focus-ring-color: #001133;
+  --button-focus-ring-space: #FFF;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--button-border-radius);
+  font-family: Roboto, -apple-system, Helvetica, Arial, sans-serif;
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  line-height: 150%;
   cursor: pointer;
-  border: 0;
-  border-radius: 3em;
-  font-weight: 700;
-  line-height: 1;
-  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  border: none;
+  outline: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
 }
-.storybook-button--primary {
-  background-color: #555ab9;
-  color: white;
+
+.btn:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
 }
-.storybook-button--secondary {
-  box-shadow: rgba(0, 0, 0, 0.15) 0px 0px 0px 1px inset;
-  background-color: transparent;
-  color: #333;
+
+/* Sizes */
+.btn--medium {
+  padding: var(--button-padding-v-m) var(--button-padding-h);
 }
-.storybook-button--small {
-  padding: 10px 16px;
-  font-size: 12px;
+
+.btn--large {
+  padding: var(--button-padding-v-l) var(--button-padding-h);
 }
-.storybook-button--medium {
-  padding: 11px 20px;
-  font-size: 14px;
+
+/* Primary */
+.btn--primary {
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
 }
-.storybook-button--large {
-  padding: 12px 24px;
-  font-size: 16px;
+
+.btn--primary:hover {
+  background-color: var(--button-primary-bg-hover);
+  color: var(--button-primary-text-hover);
+}
+
+.btn--primary:active {
+  background-color: var(--button-primary-bg-active);
+  color: var(--button-primary-text-active);
+}
+
+.btn--primary:disabled {
+  background-color: var(--button-primary-bg-disabled);
+  color: var(--button-primary-text-disabled);
+}
+
+.btn--primary:focus-visible {
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  box-shadow: 0 0 0 2px var(--button-focus-ring-space), 0 0 0 4px var(--button-focus-ring-color);
+}
+
+/* Secondary */
+.btn--secondary {
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  border: var(--button-border-width) solid var(--button-secondary-border);
+}
+
+.btn--secondary:hover {
+  background-color: var(--button-secondary-bg-hover);
+  color: var(--button-secondary-text-hover);
+  border-color: var(--button-secondary-border-hover);
+}
+
+.btn--secondary:active {
+  background-color: var(--button-secondary-bg-active);
+  color: var(--button-secondary-text-active);
+  border-color: var(--button-secondary-border-active);
+}
+
+.btn--secondary:disabled {
+  background-color: var(--button-secondary-bg-disabled);
+  color: var(--button-secondary-text-disabled);
+  border-color: var(--button-secondary-border-disabled);
+}
+
+.btn--secondary:focus-visible {
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  border-color: var(--button-secondary-border);
+  box-shadow: 0 0 0 2px var(--button-focus-ring-space), 0 0 0 4px var(--button-focus-ring-color);
 }
