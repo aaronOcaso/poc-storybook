@@ -1,7 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import { fn } from 'storybook/test';
-
 import Dropdown from './Dropdown.vue';
 
 const meta = {
@@ -29,8 +27,6 @@ const meta = {
     ],
     state: 'default',
     disabled: false,
-    'update:modelValue': fn(),
-    change: fn(),
   },
 } satisfies Meta<typeof Dropdown>;
 
