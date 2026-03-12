@@ -43,6 +43,7 @@
   position: relative;
   width: 100%;
   max-width: 374px;
+  contain: layout style;
 }
 
 .dropdown-container {
@@ -75,7 +76,9 @@
     var(--interactive-element-border-color-default);
   background: var(--interactive-element-surface-color-default);
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+  will-change: border-color, background-color;
 }
 
 .dropdown-button:not(:disabled):hover {
@@ -151,10 +154,12 @@
 .dropdown-icon {
   flex-shrink: 0;
   transition: transform 0.2s ease-in-out;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .dropdown-icon--rotated {
-  transform: rotate(180deg);
+  transform: rotate(180deg) translateZ(0);
 }
 
 .dropdown-helper-text {
@@ -181,6 +186,7 @@
   right: 0;
   margin-top: var(--spacing-padding-padding-xs);
   z-index: 1000;
+  will-change: opacity;
 }
 
 .dropdown-options {
@@ -215,7 +221,8 @@
   line-height: 150%;
   text-align: left;
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out,
+    color 0.2s ease-in-out;
 }
 
 .dropdown-option-item:first-child {
@@ -250,13 +257,13 @@
 /* Transitions */
 .dropdown-fade-enter-active,
 .dropdown-fade-leave-active {
-  transition: opacity 0.2s ease-in-out;
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
 }
 
 .dropdown-fade-enter-from,
 .dropdown-fade-leave-to {
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translateY(-4px) translateZ(0);
 }
 
 /* Focus state indicator */
