@@ -4,19 +4,19 @@ import { fn } from 'storybook/test';
 
 import Button from './Button.vue';
 
-// More on how to set up stories at: https://storybook.js.org/docs/writing-stories
 const meta = {
   title: 'Componentes/Button',
   component: Button,
-  // This component will have an automatically generated docsPage entry: https://storybook.js.org/docs/writing-docs/autodocs
   tags: ['autodocs'],
   argTypes: {
-    size: { control: 'select', options: ['small', 'medium', 'large'] },
-    backgroundColor: { control: 'color' },
+    size: { control: 'select', options: ['medium', 'large'] },
+    primary: { control: 'boolean' },
+    disabled: { control: 'boolean' },
   },
   args: {
     primary: false,
-    // Use `fn` to spy on the onClick arg, which will appear in the actions panel once invoked: https://storybook.js.org/docs/essentials/actions#story-args
+    size: 'large',
+    disabled: false,
     onClick: fn(),
   },
 } satisfies Meta<typeof Button>;
@@ -27,27 +27,49 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     primary: true,
-    label: 'Button',
+    label: 'Button text',
   },
 };
 
 export const Secondary: Story = {
   args: {
     primary: false,
-    label: 'Button',
+    label: 'Button text',
   },
 };
 
-export const Large: Story = {
+export const PrimaryMedium: Story = {
+  name: 'Primary / Medium',
   args: {
-    label: 'Button',
-    size: 'large',
+    primary: true,
+    label: 'Button text',
+    size: 'medium',
   },
 };
 
-export const Small: Story = {
+export const SecondaryMedium: Story = {
+  name: 'Secondary / Medium',
   args: {
-    label: 'Button',
-    size: 'small',
+    primary: false,
+    label: 'Button text',
+    size: 'medium',
+  },
+};
+
+export const PrimaryDisabled: Story = {
+  name: 'Primary / Disabled',
+  args: {
+    primary: true,
+    label: 'Button text',
+    disabled: true,
+  },
+};
+
+export const SecondaryDisabled: Story = {
+  name: 'Secondary / Disabled',
+  args: {
+    primary: false,
+    label: 'Button text',
+    disabled: true,
   },
 };
