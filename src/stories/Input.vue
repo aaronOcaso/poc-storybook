@@ -22,7 +22,7 @@
           :placeholder="placeholder"
           :value="modelValue"
           :disabled="disabled || disabledFilled"
-          @input="$emit('update:modelValue', $event.target.value)"
+          @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
           @focus="isInputFocused = true"
           @blur="isInputFocused = false"
         />
